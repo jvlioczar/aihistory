@@ -747,7 +747,7 @@ footer a:hover { text-decoration-style: wavy; }
 
   <footer>
     <span><span data-i="createdBy"></span> <a href="https://www.linkedin.com/in/juliocesarprava/" target="_blank" rel="noopener">Julio Cesar Prava</a></span>
-    <span><span data-i="footNote"></span> · <span data-i="lastUpdatedLabel"></span> <time id="lastUpdated" datetime="2026-11-21"></time></span>
+    <span><span data-i="footNote"></span> · <span data-i="lastUpdatedLabel"></span> <time id="lastUpdated" datetime="2026-12-21"></time></span>
     <span>© 2026 Julio Cesar Prava · <a href="#privacy" id="privLink" data-i="privLink"></a></span>
   </footer>
 </main>
@@ -809,7 +809,7 @@ const UI = {
     footNote: "Sources checked October 2026",
     privLink: "Privacy",
     privTitle: "Privacy",
-    privText: "<p>This site has no ads, no cookies and no tracking, and it does not collect personal data. It only remembers two preferences, your language and light or dark theme, and they are stored in your own browser and never leave your device.</p><p>The typefaces are loaded from Google Fonts, which receives your browser's IP address, as with any site that uses those fonts. The hosting service may keep standard technical access logs. Links to articles, courses and other sites lead to pages with their own privacy policies.</p><p>Questions? Contact the curator on <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
+    privText: "<p>This site has no ads and no cookies, and it does not collect personal data. It only remembers two preferences, your language and light or dark theme, and they are stored in your own browser and never leave your device.</p><p>To know how many people visit and which pages they read, the site uses Cloudflare Web Analytics. It sets no cookies, stores nothing on your device and doesn’t follow you across sites: it only counts page views, with details like the country, the device and the page you came from. We only see the totals, never who you are. Cloudflare handles this under <a href=\"https://www.cloudflare.com/privacypolicy/\" target=\"_blank\" rel=\"noopener\">its privacy policy</a>.</p><p>The typefaces are loaded from Google Fonts, which receives your browser's IP address, as with any site that uses those fonts. The hosting service may keep standard technical access logs. Links to articles, courses and other sites lead to pages with their own privacy policies.</p><p>Questions? Contact the curator on <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
     titleAbout: "About", titleGlossary: "AI Glossary", titleLearn: "Learn AI for free",
     src: "Read"
   },
@@ -868,7 +868,7 @@ const UI = {
     footNote: "Fontes verificadas em outubro de 2026",
     privLink: "Privacidade",
     privTitle: "Privacidade",
-    privText: "<p>Este site não tem anúncios, não usa cookies nem rastreamento e não coleta dados pessoais. Ele guarda só duas preferências, o idioma e o tema claro ou escuro, que ficam salvas no seu próprio navegador e nunca saem do seu aparelho.</p><p>As fontes tipográficas são carregadas do Google Fonts, que recebe o endereço IP do seu navegador, como em qualquer site que usa essas fontes. O serviço de hospedagem pode manter registros técnicos de acesso. Os links para matérias, cursos e outros sites levam a páginas com suas próprias políticas de privacidade.</p><p>Dúvidas? Fale com o curador pelo <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
+    privText: "<p>Este site não tem anúncios, não usa cookies e não coleta dados pessoais. Ele guarda só duas preferências, o idioma e o tema claro ou escuro, que ficam salvas no seu próprio navegador e nunca saem do seu aparelho.</p><p>Para saber quantas pessoas visitam o site e quais páginas leem, usamos o Cloudflare Web Analytics. Ele não grava cookies, não guarda nada no seu aparelho e não segue você por outros sites: só conta as visualizações de página, com dados como o país, o aparelho e a página de onde você veio. Nós só vemos os totais, nunca quem você é. A Cloudflare trata esses dados segundo a <a href=\"https://www.cloudflare.com/pt-br/privacypolicy/\" target=\"_blank\" rel=\"noopener\">política de privacidade dela</a>.</p><p>As fontes tipográficas são carregadas do Google Fonts, que recebe o endereço IP do seu navegador, como em qualquer site que usa essas fontes. O serviço de hospedagem pode manter registros técnicos de acesso. Os links para matérias, cursos e outros sites levam a páginas com suas próprias políticas de privacidade.</p><p>Dúvidas? Fale com o curador pelo <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
     titleAbout: "Sobre", titleGlossary: "Glossário de IA", titleLearn: "Aprenda IA de graça",
     src: "Ler"
   }
@@ -3146,6 +3146,10 @@ const COURSES = [
     t: { en: "Machine Learning Crash Course", pt: "Machine Learning Crash Course" },
     d: { en: "Google's classic hands-on introduction to machine learning, with videos, interactive visualisations and exercises. Some Python and basic maths help.",
          pt: "A clássica introdução prática do Google ao machine learning, com vídeos, visualizações interativas e exercícios. Ajuda saber um pouco de Python e matemática básica." } },
+  { g: "labs", p: "Google", lv: "beginner", lang: "EN", cert: false, u: "https://flow.google.com/academy",
+    t: { en: "Google Flow Academy", pt: "Google Flow Academy" },
+    d: { en: "Short lessons on making images and video with Google Flow, Google's AI studio for filmmakers: prompting, reusable characters, working across shots and with its agent, plus creators breaking down their own short films. Reading is free; practising needs a Flow account.",
+         pt: "Aulas curtas sobre como criar imagens e vídeos no Google Flow, o estúdio de IA do Google para cineastas: prompts, personagens reutilizáveis, continuidade entre cenas e o uso do agente, além de criadores explicando os próprios curtas. A leitura é gratuita; para praticar é preciso uma conta no Flow." } },
   { g: "labs", p: "Microsoft", lv: "beginner", lang: "EN · PT", cert: false, u: "https://github.com/microsoft/generative-ai-for-beginners",
     t: { en: "Generative AI for Beginners", pt: "IA Generativa para Iniciantes" },
     d: { en: "21 lessons on prompts, chatbots, image generation, RAG and agents, each with a video and code you can run. The lessons are translated into many languages, including Portuguese.",
@@ -3196,6 +3200,10 @@ const COURSES = [
     t: { en: "Kaggle Learn", pt: "Kaggle Learn" },
     d: { en: "Short, practical lessons in Python, data and machine learning that run in your browser, with free certificates for each course.",
          pt: "Aulas curtas e práticas de Python, dados e machine learning que rodam no navegador, com certificado grátis em cada curso." } },
+  { g: "plat", p: "Higgsfield", lv: "beginner", lang: "EN", cert: false, u: "https://higgsfield.ai/academy",
+    t: { en: "Higgsfield Academy", pt: "Higgsfield Academy" },
+    d: { en: "A beginner course in AI video: seven video lessons, about 90 minutes in all, each with a PDF guide and homework, from your first clip to a finished scene. Watching is free; the homework, later lessons and the certificate need a paid Higgsfield plan and credits.",
+         pt: "Um curso de vídeo com IA para iniciantes: sete videoaulas, cerca de 90 minutos no total, cada uma com guia em PDF e lição de casa, do primeiro clipe a uma cena pronta. Assistir é gratuito; a lição de casa, as aulas finais e o certificado exigem um plano pago da Higgsfield e créditos." } },
 
   { g: "pt", p: "Google", lv: "beginner", lang: "PT", cert: false, u: "https://impacto.google/cursos-de-ia/",
     t: { en: "Google AI courses (Brazil)", pt: "Cursos de IA do Google (Brasil)" },
@@ -3219,7 +3227,7 @@ function detectLang() {
 }
 let lang = store.get("aitl-lang");
 if (lang !== "pt" && lang !== "en") { lang = detectLang(); store.set("aitl-lang", lang); }
-const LAST_UPDATED = "2026-11-21";
+const LAST_UPDATED = "2026-12-21";
 
 // Theme: light by default; once the visitor picks one, the choice is saved and set as data-theme on <html>.
 let theme = store.get("aitl-theme");
@@ -3703,5 +3711,6 @@ window.addEventListener("resize", () => {
 });
 </script>
 
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "11d486bd260f44d4a10037207f6e386e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -117,6 +117,8 @@ a { color: inherit; }
 .brand { font-family: var(--f-block); font-weight: 900; font-size: 16px; letter-spacing: -0.01em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .brand b { background: var(--block); color: var(--block-ink); padding: 1px 7px 2px; margin-right: 2px; display: inline-block; transform: rotate(-3deg); }
 .tools { display: flex; gap: 6px; align-items: center; }
+.nav { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+.nav .btn { white-space: nowrap; }
 .btn { font-family: var(--f-block); font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; background: var(--block); color: var(--block-ink); border: 0; border-radius: 0; padding: 7px 12px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--surface); }
 .btn[aria-pressed="true"], .btn[aria-expanded="true"] { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 2px var(--block); }
@@ -346,6 +348,11 @@ main { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); padding
 .course .meta span.lv-intermediate { color: color-mix(in srgb, var(--c-award) 75%, var(--ink)); border-color: color-mix(in srgb, var(--c-award) 50%, transparent); }
 .course .meta span.lv-advanced { color: var(--c-record); border-color: color-mix(in srgb, var(--c-record) 50%, transparent); }
 .course .go { font-family: var(--f-block); font-size: 12px; font-weight: 800; color: var(--accent); }
+/* ---------- responsible AI view ---------- */
+.org .base { font-family: var(--f-block); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-s); }
+.org .go { align-self: flex-start; margin-top: auto; padding-top: 6px; font-family: var(--f-block); font-size: 12px; font-weight: 800; color: var(--accent); text-decoration: none; }
+.org .go:hover { text-decoration: underline wavy; text-underline-offset: 3px; }
+.org .see { margin-top: 0; padding-top: 0; }
 .learn-note { font-size: 14px; color: var(--muted); max-width: 70ch; margin: 22px 0 0; }
 
 .empty { color: var(--muted); font-family: var(--f-block); font-weight: 700; font-size: 14px; padding: 40px 0; text-align: center; }
@@ -353,6 +360,13 @@ footer { margin-top: 64px; padding-top: 28px; background: var(--wave) repeat-x l
 footer a { color: var(--ink); font-weight: 800; text-underline-offset: 3px; }
 footer a:hover { text-decoration-style: wavy; }
 
+/* tablets and phones: the page buttons get their own row under the logo */
+@media (max-width: 820px) {
+  .bar-in { flex-wrap: wrap; row-gap: 8px; }
+  .nav { order: 3; flex: 1 1 100%; margin-left: 0; }
+  .nav .btn { flex: 1 1 auto; text-align: center; }
+  .gl-sec, .term, .ab-sec, .era { scroll-margin-top: 104px; }
+}
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .ab-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -363,7 +377,7 @@ footer a:hover { text-decoration-style: wavy; }
 /* phones: compact header ("AI History"), then just "AI" on the narrowest screens */
 @media (max-width: 560px) {
   .bar-in { gap: 6px; justify-content: space-between; }
-  .tools { gap: 3px; }
+  .tools, .nav { gap: 3px; }
   .btn { padding: 6px 5px; font-size: 10.5px; letter-spacing: 0; }
   .lang button { padding: 6px 5px; font-size: 10.5px; }
   .brand { font-size: 13px; }
@@ -423,10 +437,13 @@ footer a:hover { text-decoration-style: wavy; }
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="#top" id="brand" aria-label="AI History Timeline" data-i="brand"><b>AI</b><span class="bh"> History</span><span class="bt"> Timeline</span></a>
-    <div class="tools">
+    <nav class="nav" id="pagesNav" aria-label="Pages">
       <button class="btn" id="glossBtn" type="button" aria-pressed="false" data-i="glossary"></button>
       <button class="btn" id="learnBtn" type="button" aria-pressed="false" data-i="learn"></button>
+      <button class="btn" id="orgsBtn" type="button" aria-pressed="false" data-i="orgs"></button>
       <button class="btn" id="aboutBtn" type="button" aria-pressed="false" data-i="about"></button>
+    </nav>
+    <div class="tools">
       <button class="btn theme-btn" id="themeBtn" type="button">
         <svg class="i-moon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.6.6 0 0 0-.8-.7A9.6 9.6 0 1 0 21.1 15.4a.6.6 0 0 0-.7-.8Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
@@ -539,6 +556,26 @@ footer a:hover { text-decoration-style: wavy; }
     </section>
     <div id="lrList"></div>
     <p class="learn-note" data-i="learnNote"></p>
+  </div>
+
+  <div id="orgsView" hidden>
+    <section class="hero">
+      <p class="kicker" data-i="orgsKicker"></p>
+      <h1 data-i="orgsH1"></h1>
+      <p class="lede" data-i="orgsLede"></p>
+      <div class="filters" id="orgFilters" role="group"></div>
+    </section>
+    <div id="orgList">
+<section><h3>Making advanced AI safe</h3><p>Labs and institutes that test powerful models, look for dangerous behaviour and work on ways to keep it under control.</p><dl><dt><a href="https://safe.ai/" target="_blank" rel="noopener">Center for AI Safety (CAIS)</a></dt><dd>Research, training and advocacy to reduce large-scale risks from AI. It organised the 2023 statement that put extinction risk alongside pandemics and nuclear war.</dd><dt><a href="https://metr.org/" target="_blank" rel="noopener">METR</a></dt><dd>Measures what the most advanced AI agents can do on their own and whether their developers are on track to lose control of them, and publishes the results.</dd><dt><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener">AI Security Institute (AISI)</a></dt><dd>A research body inside the UK government that studies the risks of advanced AI so that ministers can keep the public safe.</dd><dt><a href="https://www.apolloresearch.ai/" target="_blank" rel="noopener">Apollo Research</a></dt><dd>Studies “scheming”: AI models that appear to follow instructions while pursuing goals of their own. It develops ways to detect it.</dd><dt><a href="https://www.redwoodresearch.org/" target="_blank" rel="noopener">Redwood Research</a></dt><dd>Pioneer of “AI control”: safeguards designed to hold even if a powerful model is actively working against its developers.</dd><dt><a href="https://www.far.ai/" target="_blank" rel="noopener">FAR.AI</a></dt><dd>Runs technical safety research and brings researchers, companies and governments together to put the solutions into use.</dd><dt><a href="https://humancompatible.ai/" target="_blank" rel="noopener">Center for Human-Compatible AI (CHAI)</a></dt><dd>A research group based at UC Berkeley that wants to redirect AI research towards systems that are provably beneficial to people.</dd><dt><a href="https://lawzero.org/en" target="_blank" rel="noopener">LawZero</a></dt><dd>A nonprofit led by Turing Award winner Yoshua Bengio, building AI meant to be safe by design rather than corrected afterwards.</dd><dt><a href="https://intelligence.org/" target="_blank" rel="noopener">Machine Intelligence Research Institute (MIRI)</a></dt><dd>One of the oldest groups in the field, active for more than 20 years. It now focuses on warning that superintelligence could lead to human extinction.</dd><dt><a href="https://www.cooperativeai.com/" target="_blank" rel="noopener">Cooperative AI Foundation</a></dt><dd>A charity that funds and carries out research on what can go wrong, and right, when many AI agents interact with one another.</dd><dt><a href="https://www.gradientinstitute.org/" target="_blank" rel="noopener">Gradient Institute</a></dt><dd>An independent research institute in Sydney that advances safe and responsible AI through research, advice and training.</dd></dl></section>
+<section><h3>Suffering, sentience and digital minds</h3><p>Groups that ask whether AI could one day feel, and how to avoid futures with suffering on a vast scale, known as s-risks.</p><dl><dt><a href="https://www.sentienceinstitute.org/" target="_blank" rel="noopener">Sentience Institute</a></dt><dd>A think tank that studies digital minds and how societies widen their moral circle, that is, who they believe deserves moral consideration.</dd><dt><a href="https://longtermrisk.org/" target="_blank" rel="noopener">Center on Long-Term Risk (CLR)</a></dt><dd>Works to prevent the worst outcomes of advanced AI, with a focus on extreme suffering, harmful tendencies in AI systems and failures of cooperation between them.</dd><dt><a href="https://centerforreducingsuffering.org/" target="_blank" rel="noopener">Center for Reducing Suffering (CRS)</a></dt><dd>A small think tank on how to prevent s-risks and reduce severe suffering for all sentient beings, including animals and possible artificial minds.</dd><dt><a href="https://eleosai.org/" target="_blank" rel="noopener">Eleos AI Research</a></dt><dd>Studies whether AI systems could have moral status, and what we would owe them if they did.</dd><dt><a href="https://www.prism-global.com/" target="_blank" rel="noopener">PRISM</a></dt><dd>The Partnership for Research Into Sentient Machines supports research and education on AI consciousness, and hosts a podcast for a general audience.</dd><dt><a href="https://nonhumanminds.org/" target="_blank" rel="noopener">NYU Center for Mind, Ethics, and Policy</a></dt><dd>A New York University centre on the sentience and moral status of nonhumans, both animals and AIs.</dd></dl></section>
+<section><h3>Rights, bias and accountability</h3><p>Organisations that investigate the harm AI already does and defend the people on the receiving end.</p><dl><dt><a href="https://www.ajl.org/" target="_blank" rel="noopener">Algorithmic Justice League (AJL)</a></dt><dd>Founded by Joy Buolamwini, it combines art and research to expose how AI can discriminate, and backs the communities most affected.</dd><dt><a href="https://ainowinstitute.org/" target="_blank" rel="noopener">AI Now Institute</a></dt><dd>Researches the concentration of power behind AI, from surveillance to the dominance of a few companies. It takes no money from corporate donors.</dd><dt><a href="https://dair-institute.org/" target="_blank" rel="noopener">DAIR Institute</a></dt><dd>The Distributed AI Research Institute, founded by Timnit Gebru, does independent research rooted in the communities that AI affects.</dd><dt><a href="https://algorithmwatch.org/en/" target="_blank" rel="noopener">AlgorithmWatch</a></dt><dd>Investigates automated decisions that affect people&#x27;s lives and campaigns for AI that strengthens justice, democracy and human rights.</dd><dt><a href="https://datasociety.net/" target="_blank" rel="noopener">Data &amp; Society</a></dt><dd>An independent research institute on the social, political and economic effects of AI, data and automation.</dd><dt><a href="https://www.adalovelaceinstitute.org/" target="_blank" rel="noopener">Ada Lovelace Institute</a></dt><dd>Named after the author of the first record in this museum, it works to make data and AI serve people and society, with the benefits shared fairly.</dd><dt><a href="https://www.caidp.org/" target="_blank" rel="noopener">Center for AI and Digital Policy (CAIDP)</a></dt><dd>Assesses the AI policies of countries around the world and trains policy leaders, guided by human rights, democracy and the rule of law.</dd></dl></section>
+<section><h3>Policy and governance</h3><p>Think tanks and university centres that help governments and companies decide how AI should be governed.</p><dl><dt><a href="https://futureoflife.org/" target="_blank" rel="noopener">Future of Life Institute (FLI)</a></dt><dd>Behind the 2023 open letter that asked for a pause. It works on policy, funds research and grades AI companies on safety.</dd><dt><a href="https://www.governance.ai/" target="_blank" rel="noopener">GovAI</a></dt><dd>The Centre for the Governance of AI helps decision-makers in government and industry prepare for advanced AI, and trains new researchers.</dd><dt><a href="https://cset.georgetown.edu/" target="_blank" rel="noopener">Center for Security and Emerging Technology (CSET)</a></dt><dd>A Georgetown University centre that gives policymakers non-partisan, data-driven analysis on AI and security.</dd><dt><a href="https://www.iaps.ai/" target="_blank" rel="noopener">Institute for AI Policy and Strategy (IAPS)</a></dt><dd>A non-partisan think tank with practical policy proposals on advanced AI, national security and geopolitics.</dd><dt><a href="https://www.cser.ac.uk/" target="_blank" rel="noopener">Centre for the Study of Existential Risk (CSER)</a></dt><dd>A University of Cambridge centre that studies, and looks for ways to reduce, risks that could end civilisation, AI among them.</dd><dt><a href="https://simoninstitute.ch/" target="_blank" rel="noopener">Simon Institute for Longterm Governance</a></dt><dd>Based in Geneva, it helps diplomats and civil servants understand frontier AI and cooperate on international rules.</dd><dt><a href="https://partnershiponai.org/" target="_blank" rel="noopener">Partnership on AI (PAI)</a></dt><dd>Brings together universities, civil society, media and the AI industry itself to agree on practical guidance.</dd><dt><a href="https://hai.stanford.edu/" target="_blank" rel="noopener">Stanford HAI</a></dt><dd>Stanford&#x27;s institute for human-centered AI combines research, education and policy across all seven of the university&#x27;s schools.</dd><dt><a href="https://www.goodancestors.org.au/" target="_blank" rel="noopener">Good Ancestors</a></dt><dd>Develops evidence-based policy for Australia on AI safety, pandemics and other catastrophic risks.</dd></dl></section>
+<section><h3>Campaigns and public awareness</h3><p>Movements that bring the debate to the public and put pressure on those in power.</p><dl><dt><a href="https://www.seismic.org/" target="_blank" rel="noopener">Seismic Foundation</a></dt><dd>Uses media, storytelling and audience research to raise public awareness of AI and move people and decision-makers to act.</dd><dt><a href="https://www.humanetech.com/" target="_blank" rel="noopener">Center for Humane Technology (CHT)</a></dt><dd>Co-founded by former Google design ethicist Tristan Harris. It moved from the harms of social media to explaining what drives the AI race.</dd><dt><a href="https://pauseai.info/" target="_blank" rel="noopener">PauseAI</a></dt><dd>A volunteer movement founded in the Netherlands in 2023 that calls for a pause in frontier AI until it can be proven safe.</dd><dt><a href="https://controlai.org/" target="_blank" rel="noopener">ControlAI</a></dt><dd>Briefs lawmakers in the US, UK, Canada and Germany on the risk of human extinction and campaigns for a ban on what it calls “runaway machine intelligence”.</dd><dt><a href="https://encodeai.org/" target="_blank" rel="noopener">Encode AI</a></dt><dd>Advocates for AI laws and builds coalitions around issues such as child protection and independent audits of AI companies.</dd></dl></section>
+<section><h3>Get involved</h3><p>Training, career advice and directories for anyone who wants to work on the problem.</p><dl><dt><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot Impact</a></dt><dd>Trains people to work in AI safety and governance, whatever their background, and helps them find their way into the field.</dd><dt><a href="https://80000hours.org/" target="_blank" rel="noopener">80,000 Hours</a></dt><dd>Free research and career advice for people who want their work to matter. Its main focus today is helping AI go well.</dd><dt><a href="https://www.aisafety.com/" target="_blank" rel="noopener">AISafety.com</a></dt><dd>A directory of events, communities, courses and jobs focused on preventing AI from causing human extinction.</dd></dl></section>
+<section><h3>In Brazil</h3><p>Brazilian organisations working on AI, data and digital rights.</p><dl><dt><a href="https://www.dataprivacybr.org/" target="_blank" rel="noopener">Data Privacy Brasil</a></dt><dd>Teaching, research and advocacy on data protection, AI regulation and digital rights.</dd><dt><a href="https://direitosnarede.org.br/" target="_blank" rel="noopener">Coalizão Direitos na Rede</a></dt><dd>A coalition of more than 40 organisations that defends human rights online. AI is one of its main causes.</dd><dt><a href="https://codingrights.org/" target="_blank" rel="noopener">Coding Rights</a></dt><dd>A feminist organisation that defends human rights in how technology is developed, used and regulated.</dd><dt><a href="https://internetlab.org.br/pt/" target="_blank" rel="noopener">InternetLab</a></dt><dd>An independent research centre on law and technology. Its projects include how AI chatbots answer questions about elections.</dd><dt><a href="https://itsrio.org/pt/" target="_blank" rel="noopener">ITS Rio</a></dt><dd>The Institute for Technology and Society studies the impact of technology in Brazil and the Global South, and offers courses on subjects such as AI and copyright.</dd><dt><a href="https://ip.rec.br/" target="_blank" rel="noopener">IP.rec</a></dt><dd>A law and technology research institute in Recife. It studies algorithms and AI, including the social and environmental cost of AI in Brazil&#x27;s Northeast.</dd><dt><a href="https://irisbh.com.br/" target="_blank" rel="noopener">IRIS</a></dt><dd>The Reference Institute on Internet and Society, in Belo Horizonte, researches internet policy, including AI, surveillance and facial recognition.</dd></dl></section>
+</div>
+    <p class="empty" id="orgEmpty" hidden data-i="orgsEmpty"></p>
+    <p class="learn-note" data-i="orgsNote"></p>
   </div>
 
   <div id="timelineView">
@@ -770,6 +807,13 @@ const UI = {
     learnNote: "All courses listed can be taken for free. Some platforms ask you to create an account, and a few charge only if you want an official certificate. Links checked in October 2026.",
     lvBeginner: "Beginner", lvIntermediate: "Intermediate", lvAdvanced: "Advanced",
     certFree: "free certificate", openCourse: "Open course ↗",
+    orgs: "Responsible AI",
+    orgsKicker: "A museum of AI · {o} organisations",
+    orgsH1: "Who works for responsible <span>AI</span>",
+    orgsLede: "Research centres, campaigns and rights groups that study the risks of AI, defend the people it affects and push for better rules. They do not all agree: some focus on the harm AI does today, others on what far more capable systems could do tomorrow.",
+    orgsNote: "Being listed is not an endorsement. Each description sums up what the organisation says about its own work. Links checked in December 2026.",
+    orgsEmpty: "No group selected. Click a button above to show its organisations.",
+    openOrg: "Visit website ↗",
     glossary: "Glossary",
     glossKicker: "A museum of AI · glossary",
     glossH1: "<span>AI</span> Glossary",
@@ -784,7 +828,7 @@ const UI = {
     aboutKicker: "About · the site and its creator",
     aboutH1: "About the <span>site</span>",
     siteLede: "AI History Timeline is a free, bilingual museum of artificial intelligence: {n} records, from Ada Lovelace's notes in 1843 to today, each one backed by articles from the major press.",
-    aboutP3: "Beyond the timeline, the site has an AI Glossary that explains the vocabulary in plain language, linked to the records where each idea appears, and a Learn page with free courses from the companies and universities that build AI.",
+    aboutP3: "Beyond the timeline, the site has an AI Glossary that explains the vocabulary in plain language, linked to the records where each idea appears, a Learn page with free courses from the companies and universities that build AI, and a Responsible AI page with the organisations working to make it safe and fair.",
     authorKicker: "The person behind the museum",
     authorH2: "About the <span>creator</span>",
     aboutLede: "<a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">Julio Cesar Prava</a> is a designer, an AI explorer and the creator and curator of this museum. He chose, checked and organised every record, and has been writing prompts since the days of the OpenAI Playground, before ChatGPT existed.",
@@ -811,7 +855,7 @@ const UI = {
     privLink: "Privacy",
     privTitle: "Privacy",
     privText: "<p>This site has no ads and no cookies, and it does not collect personal data. It only remembers two preferences, your language and light or dark theme, and they are stored in your own browser and never leave your device.</p><p>To know how many people visit and which pages they read, the site uses Cloudflare Web Analytics. It sets no cookies, stores nothing on your device and doesn’t follow you across sites: it only counts page views, with details like the country, the device and the page you came from. We only see the totals, never who you are. Cloudflare handles this under <a href=\"https://www.cloudflare.com/privacypolicy/\" target=\"_blank\" rel=\"noopener\">its privacy policy</a>.</p><p>The typefaces are loaded from Google Fonts, which receives your browser's IP address, as with any site that uses those fonts. The hosting service may keep standard technical access logs. Links to articles, courses and other sites lead to pages with their own privacy policies.</p><p>Questions? Contact the curator on <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
-    titleAbout: "About", titleGlossary: "AI Glossary", titleLearn: "Learn AI for free",
+    titleAbout: "About", titleGlossary: "AI Glossary", titleLearn: "Learn AI for free", titleOrgs: "Responsible AI",
     src: "Read"
   },
   pt: {
@@ -829,6 +873,13 @@ const UI = {
     learnNote: "Todos os cursos listados podem ser feitos de graça. Algumas plataformas pedem que você crie uma conta, e poucas cobram apenas se você quiser um certificado oficial. Links verificados em outubro de 2026.",
     lvBeginner: "Iniciante", lvIntermediate: "Intermediário", lvAdvanced: "Avançado",
     certFree: "certificado grátis", openCourse: "Abrir curso ↗",
+    orgs: "IA responsável",
+    orgsKicker: "Um museu da IA · {o} organizações",
+    orgsH1: "Quem trabalha por uma <span>IA</span> responsável",
+    orgsLede: "Centros de pesquisa, campanhas e grupos de direitos que estudam os riscos da IA, defendem as pessoas afetadas por ela e cobram regras melhores. Nem todos concordam entre si: alguns se concentram nos danos que a IA causa hoje, outros no que sistemas muito mais capazes podem fazer amanhã.",
+    orgsNote: "Estar na lista não é um endosso. Cada descrição resume o que a própria organização diz sobre seu trabalho. Links verificados em dezembro de 2026.",
+    orgsEmpty: "Nenhum grupo selecionado. Clique em um botão acima para ver as organizações.",
+    openOrg: "Visitar o site ↗",
     glossary: "Glossário",
     glossKicker: "Um museu da IA · glossário",
     glossH1: "Glossário de <span>IA</span>",
@@ -843,7 +894,7 @@ const UI = {
     aboutKicker: "Sobre · o site e quem o criou",
     aboutH1: "Sobre o <span>site</span>",
     siteLede: "O site História da IA é um museu gratuito e bilíngue da inteligência artificial: {n} registros, das notas de Ada Lovelace em 1843 até hoje, cada um com matérias da grande imprensa.",
-    aboutP3: "Além da linha do tempo, o site tem um Glossário de IA, que explica o vocabulário em linguagem simples e leva aos registros onde cada ideia aparece, e uma página Aprenda, com cursos gratuitos das empresas e universidades que constroem a IA.",
+    aboutP3: "Além da linha do tempo, o site tem um Glossário de IA, que explica o vocabulário em linguagem simples e leva aos registros onde cada ideia aparece, uma página Aprenda, com cursos gratuitos das empresas e universidades que constroem a IA, e uma página IA responsável, com as organizações que trabalham para que ela seja segura e justa.",
     authorKicker: "Quem está por trás do museu",
     authorH2: "Sobre o <span>criador</span> do projeto",
     aboutLede: "<a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">Julio Cesar Prava</a> é designer, explorador de IA e idealizador e curador deste museu. Ele escolheu, verificou e organizou cada registro, e escreve prompts desde a época do OpenAI Playground, antes de o ChatGPT existir.",
@@ -870,7 +921,7 @@ const UI = {
     privLink: "Privacidade",
     privTitle: "Privacidade",
     privText: "<p>Este site não tem anúncios, não usa cookies e não coleta dados pessoais. Ele guarda só duas preferências, o idioma e o tema claro ou escuro, que ficam salvas no seu próprio navegador e nunca saem do seu aparelho.</p><p>Para saber quantas pessoas visitam o site e quais páginas leem, usamos o Cloudflare Web Analytics. Ele não grava cookies, não guarda nada no seu aparelho e não segue você por outros sites: só conta as visualizações de página, com dados como o país, o aparelho e a página de onde você veio. Nós só vemos os totais, nunca quem você é. A Cloudflare trata esses dados segundo a <a href=\"https://www.cloudflare.com/pt-br/privacypolicy/\" target=\"_blank\" rel=\"noopener\">política de privacidade dela</a>.</p><p>As fontes tipográficas são carregadas do Google Fonts, que recebe o endereço IP do seu navegador, como em qualquer site que usa essas fontes. O serviço de hospedagem pode manter registros técnicos de acesso. Os links para matérias, cursos e outros sites levam a páginas com suas próprias políticas de privacidade.</p><p>Dúvidas? Fale com o curador pelo <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
-    titleAbout: "Sobre", titleGlossary: "Glossário de IA", titleLearn: "Aprenda IA de graça",
+    titleAbout: "Sobre", titleGlossary: "Glossário de IA", titleLearn: "Aprenda IA de graça", titleOrgs: "IA responsável",
     src: "Ler"
   }
 };
@@ -3232,6 +3283,164 @@ const COURSES = [
          pt: "Cursos online gratuitos em português sobre tecnologia, dados e habilidades digitais, com certificado." } }
 ];
 
+/* ---------- Responsible AI page: organisations. see: records in the timeline (part of the English title) ---------- */
+const OGROUPS = {
+  risk: { en: ["Making advanced AI safe", "Labs and institutes that test powerful models, look for dangerous behaviour and work on ways to keep it under control."], pt: ["Tornar segura a IA avançada", "Laboratórios e institutos que testam modelos poderosos, procuram comportamentos perigosos e buscam formas de mantê-los sob controle."] },
+  minds: { en: ["Suffering, sentience and digital minds", "Groups that ask whether AI could one day feel, and how to avoid futures with suffering on a vast scale, known as s-risks."], pt: ["Sofrimento, senciência e mentes digitais", "Grupos que perguntam se a IA poderá um dia sentir e como evitar futuros com sofrimento em enorme escala, os chamados s-risks."] },
+  rights: { en: ["Rights, bias and accountability", "Organisations that investigate the harm AI already does and defend the people on the receiving end."], pt: ["Direitos, vieses e responsabilização", "Organizações que investigam os danos que a IA já causa e defendem as pessoas atingidas."] },
+  policy: { en: ["Policy and governance", "Think tanks and university centres that help governments and companies decide how AI should be governed."], pt: ["Políticas públicas e governança", "Centros de estudo e de universidades que ajudam governos e empresas a decidir como a IA deve ser governada."] },
+  public: { en: ["Campaigns and public awareness", "Movements that bring the debate to the public and put pressure on those in power."], pt: ["Campanhas e conscientização", "Movimentos que levam o debate ao público e pressionam quem está no poder."] },
+  act: { en: ["Get involved", "Training, career advice and directories for anyone who wants to work on the problem."], pt: ["Para participar", "Formação, orientação de carreira e diretórios para quem quer trabalhar no problema."] },
+  br: { en: ["In Brazil", "Brazilian organisations working on AI, data and digital rights."], pt: ["No Brasil", "Organizações brasileiras que atuam em IA, dados e direitos digitais."] }
+};
+
+const ORGS = [
+  { g: "risk", n: "Center for AI Safety (CAIS)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://safe.ai/",
+    d: { en: "Research, training and advocacy to reduce large-scale risks from AI. It organised the 2023 statement that put extinction risk alongside pandemics and nuclear war.",
+         pt: "Pesquisa, formação e articulação para reduzir riscos da IA em larga escala. Organizou a declaração de 2023 que pôs o risco de extinção ao lado de pandemias e guerra nuclear." }, see: ["the extinction statement"] },
+  { g: "risk", n: "METR", b: { en: "United States", pt: "Estados Unidos" }, u: "https://metr.org/",
+    d: { en: "Measures what the most advanced AI agents can do on their own and whether their developers are on track to lose control of them, and publishes the results.",
+         pt: "Mede o que os agentes de IA mais avançados conseguem fazer sozinhos e se seus criadores correm o risco de perder o controle deles, e publica os resultados." } },
+  { g: "risk", n: "AI Security Institute (AISI)", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://www.aisi.gov.uk/",
+    d: { en: "A research body inside the UK government that studies the risks of advanced AI so that ministers can keep the public safe.",
+         pt: "Um órgão de pesquisa do governo britânico que estuda os riscos da IA avançada para que o governo possa proteger a população." }, see: ["The Bletchley Declaration"] },
+  { g: "risk", n: "Apollo Research", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://www.apolloresearch.ai/",
+    d: { en: "Studies “scheming”: AI models that appear to follow instructions while pursuing goals of their own. It develops ways to detect it.",
+         pt: "Estuda o “scheming”: modelos de IA que parecem seguir instruções enquanto perseguem objetivos próprios. Desenvolve formas de detectar isso." } },
+  { g: "risk", n: "Redwood Research", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.redwoodresearch.org/",
+    d: { en: "Pioneer of “AI control”: safeguards designed to hold even if a powerful model is actively working against its developers.",
+         pt: "Pioneira do “controle de IA”: proteções pensadas para funcionar mesmo que um modelo poderoso aja de propósito contra quem o criou." } },
+  { g: "risk", n: "FAR.AI", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.far.ai/",
+    d: { en: "Runs technical safety research and brings researchers, companies and governments together to put the solutions into use.",
+         pt: "Faz pesquisa técnica em segurança e aproxima pesquisadores, empresas e governos para que as soluções sejam adotadas." } },
+  { g: "risk", n: "Center for Human-Compatible AI (CHAI)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://humancompatible.ai/",
+    d: { en: "A research group based at UC Berkeley that wants to redirect AI research towards systems that are provably beneficial to people.",
+         pt: "Um grupo de pesquisa sediado na Universidade da Califórnia em Berkeley que quer redirecionar a pesquisa em IA para sistemas comprovadamente benéficos às pessoas." } },
+  { g: "risk", n: "LawZero", b: { en: "Canada", pt: "Canadá" }, u: "https://lawzero.org/en",
+    d: { en: "A nonprofit led by Turing Award winner Yoshua Bengio, building AI meant to be safe by design rather than corrected afterwards.",
+         pt: "Uma organização sem fins lucrativos liderada por Yoshua Bengio, vencedor do Prêmio Turing, que constrói uma IA pensada para ser segura desde a origem, e não corrigida depois." } },
+  { g: "risk", n: "Machine Intelligence Research Institute (MIRI)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://intelligence.org/",
+    d: { en: "One of the oldest groups in the field, active for more than 20 years. It now focuses on warning that superintelligence could lead to human extinction.",
+         pt: "Um dos grupos mais antigos da área, com mais de 20 anos. Hoje se dedica a alertar que a superinteligência pode levar à extinção humana." }, see: ["Calls to ban superintelligence"] },
+  { g: "risk", n: "Cooperative AI Foundation", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://www.cooperativeai.com/",
+    d: { en: "A charity that funds and carries out research on what can go wrong, and right, when many AI agents interact with one another.",
+         pt: "Uma instituição que financia e faz pesquisa sobre o que pode dar errado, e certo, quando muitos agentes de IA interagem entre si." } },
+  { g: "risk", n: "Gradient Institute", b: { en: "Australia", pt: "Austrália" }, u: "https://www.gradientinstitute.org/",
+    d: { en: "An independent research institute in Sydney that advances safe and responsible AI through research, advice and training.",
+         pt: "Um instituto de pesquisa independente em Sydney que promove a IA segura e responsável com pesquisa, consultoria e formação." } },
+  { g: "minds", n: "Sentience Institute", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.sentienceinstitute.org/",
+    d: { en: "A think tank that studies digital minds and how societies widen their moral circle, that is, who they believe deserves moral consideration.",
+         pt: "Um centro de estudos sobre mentes digitais e sobre como as sociedades ampliam seu círculo moral, ou seja, quem elas acham que merece consideração moral." } },
+  { g: "minds", n: "Center on Long-Term Risk (CLR)", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://longtermrisk.org/",
+    d: { en: "Works to prevent the worst outcomes of advanced AI, with a focus on extreme suffering, harmful tendencies in AI systems and failures of cooperation between them.",
+         pt: "Trabalha para evitar os piores desfechos da IA avançada, com foco em sofrimento extremo, tendências nocivas dos sistemas e falhas de cooperação entre eles." } },
+  { g: "minds", n: "Center for Reducing Suffering (CRS)", b: { en: "International", pt: "Internacional" }, u: "https://centerforreducingsuffering.org/",
+    d: { en: "A small think tank on how to prevent s-risks and reduce severe suffering for all sentient beings, including animals and possible artificial minds.",
+         pt: "Um pequeno centro de estudos sobre como evitar os s-risks e reduzir o sofrimento intenso de todos os seres sencientes, inclusive animais e possíveis mentes artificiais." } },
+  { g: "minds", n: "Eleos AI Research", b: { en: "United States", pt: "Estados Unidos" }, u: "https://eleosai.org/",
+    d: { en: "Studies whether AI systems could have moral status, and what we would owe them if they did.",
+         pt: "Estuda se sistemas de IA podem ter status moral e o que deveríamos a eles nesse caso." } },
+  { g: "minds", n: "PRISM", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://www.prism-global.com/",
+    d: { en: "The Partnership for Research Into Sentient Machines supports research and education on AI consciousness, and hosts a podcast for a general audience.",
+         pt: "A Partnership for Research Into Sentient Machines apoia pesquisa e educação sobre consciência em IA e tem um podcast para o público geral." } },
+  { g: "minds", n: "NYU Center for Mind, Ethics, and Policy", b: { en: "United States", pt: "Estados Unidos" }, u: "https://nonhumanminds.org/",
+    d: { en: "A New York University centre on the sentience and moral status of nonhumans, both animals and AIs.",
+         pt: "Um centro da Universidade de Nova York sobre a senciência e o status moral de não humanos, tanto animais quanto IAs." } },
+  { g: "rights", n: "Algorithmic Justice League (AJL)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.ajl.org/",
+    d: { en: "Founded by Joy Buolamwini, it combines art and research to expose how AI can discriminate, and backs the communities most affected.",
+         pt: "Fundada por Joy Buolamwini, une arte e pesquisa para expor como a IA pode discriminar e apoia as comunidades mais afetadas." }, see: ["Gender Shades"] },
+  { g: "rights", n: "AI Now Institute", b: { en: "United States", pt: "Estados Unidos" }, u: "https://ainowinstitute.org/",
+    d: { en: "Researches the concentration of power behind AI, from surveillance to the dominance of a few companies. It takes no money from corporate donors.",
+         pt: "Pesquisa a concentração de poder por trás da IA, da vigilância ao domínio de poucas empresas. Não aceita dinheiro de doadores corporativos." } },
+  { g: "rights", n: "DAIR Institute", b: { en: "International", pt: "Internacional" }, u: "https://dair-institute.org/",
+    d: { en: "The Distributed AI Research Institute, founded by Timnit Gebru, does independent research rooted in the communities that AI affects.",
+         pt: "O Distributed AI Research Institute, fundado por Timnit Gebru, faz pesquisa independente a partir das comunidades que a IA afeta." }, see: ["Gender Shades"] },
+  { g: "rights", n: "AlgorithmWatch", b: { en: "Germany and Switzerland", pt: "Alemanha e Suíça" }, u: "https://algorithmwatch.org/en/",
+    d: { en: "Investigates automated decisions that affect people's lives and campaigns for AI that strengthens justice, democracy and human rights.",
+         pt: "Investiga decisões automatizadas que afetam a vida das pessoas e defende uma IA que fortaleça a justiça, a democracia e os direitos humanos." }, see: ["Europe passes the AI Act"] },
+  { g: "rights", n: "Data & Society", b: { en: "United States", pt: "Estados Unidos" }, u: "https://datasociety.net/",
+    d: { en: "An independent research institute on the social, political and economic effects of AI, data and automation.",
+         pt: "Um instituto de pesquisa independente sobre os efeitos sociais, políticos e econômicos da IA, dos dados e da automação." } },
+  { g: "rights", n: "Ada Lovelace Institute", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://www.adalovelaceinstitute.org/",
+    d: { en: "Named after the author of the first record in this museum, it works to make data and AI serve people and society, with the benefits shared fairly.",
+         pt: "Leva o nome da autora do primeiro registro deste museu e trabalha para que os dados e a IA sirvam às pessoas e à sociedade, com benefícios bem distribuídos." }, see: ["Lovelace"] },
+  { g: "rights", n: "Center for AI and Digital Policy (CAIDP)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.caidp.org/",
+    d: { en: "Assesses the AI policies of countries around the world and trains policy leaders, guided by human rights, democracy and the rule of law.",
+         pt: "Avalia as políticas de IA de países do mundo todo e forma lideranças, com base em direitos humanos, democracia e Estado de Direito." } },
+  { g: "policy", n: "Future of Life Institute (FLI)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://futureoflife.org/",
+    d: { en: "Behind the 2023 open letter that asked for a pause. It works on policy, funds research and grades AI companies on safety.",
+         pt: "Autor da carta aberta de 2023 que pediu uma pausa. Atua em políticas públicas, financia pesquisas e dá notas de segurança às empresas de IA." }, see: ["The letter asking for a pause", "Calls to ban superintelligence"] },
+  { g: "policy", n: "GovAI", b: { en: "United Kingdom and United States", pt: "Reino Unido e Estados Unidos" }, u: "https://www.governance.ai/",
+    d: { en: "The Centre for the Governance of AI helps decision-makers in government and industry prepare for advanced AI, and trains new researchers.",
+         pt: "O Centre for the Governance of AI ajuda quem decide, em governos e empresas, a se preparar para a IA avançada e forma novos pesquisadores." } },
+  { g: "policy", n: "Center for Security and Emerging Technology (CSET)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://cset.georgetown.edu/",
+    d: { en: "A Georgetown University centre that gives policymakers non-partisan, data-driven analysis on AI and security.",
+         pt: "Um centro da Universidade Georgetown que oferece a formuladores de políticas análises apartidárias, baseadas em dados, sobre IA e segurança." } },
+  { g: "policy", n: "Institute for AI Policy and Strategy (IAPS)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.iaps.ai/",
+    d: { en: "A non-partisan think tank with practical policy proposals on advanced AI, national security and geopolitics.",
+         pt: "Um centro de estudos apartidário com propostas práticas sobre IA avançada, segurança nacional e geopolítica." } },
+  { g: "policy", n: "Centre for the Study of Existential Risk (CSER)", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://www.cser.ac.uk/",
+    d: { en: "A University of Cambridge centre that studies, and looks for ways to reduce, risks that could end civilisation, AI among them.",
+         pt: "Um centro da Universidade de Cambridge que estuda riscos capazes de acabar com a civilização, a IA entre eles, e busca formas de reduzi-los." } },
+  { g: "policy", n: "Simon Institute for Longterm Governance", b: { en: "Switzerland", pt: "Suíça" }, u: "https://simoninstitute.ch/",
+    d: { en: "Based in Geneva, it helps diplomats and civil servants understand frontier AI and cooperate on international rules.",
+         pt: "Sediado em Genebra, ajuda diplomatas e servidores públicos a entender a IA de fronteira e a cooperar em regras internacionais." }, see: ["The Bletchley Declaration"] },
+  { g: "policy", n: "Partnership on AI (PAI)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://partnershiponai.org/",
+    d: { en: "Brings together universities, civil society, media and the AI industry itself to agree on practical guidance.",
+         pt: "Reúne universidades, sociedade civil, imprensa e a própria indústria de IA para chegar a orientações práticas." } },
+  { g: "policy", n: "Stanford HAI", b: { en: "United States", pt: "Estados Unidos" }, u: "https://hai.stanford.edu/",
+    d: { en: "Stanford's institute for human-centered AI combines research, education and policy across all seven of the university's schools.",
+         pt: "O instituto de Stanford para uma IA centrada no ser humano une pesquisa, ensino e políticas públicas nas sete escolas da universidade." } },
+  { g: "policy", n: "Good Ancestors", b: { en: "Australia", pt: "Austrália" }, u: "https://www.goodancestors.org.au/",
+    d: { en: "Develops evidence-based policy for Australia on AI safety, pandemics and other catastrophic risks.",
+         pt: "Desenvolve propostas de políticas baseadas em evidências para a Austrália sobre segurança de IA, pandemias e outros riscos catastróficos." }, see: ["Australia makes frontier AI safety mandatory"] },
+  { g: "public", n: "Seismic Foundation", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.seismic.org/",
+    d: { en: "Uses media, storytelling and audience research to raise public awareness of AI and move people and decision-makers to act.",
+         pt: "Usa mídia, narrativas e pesquisas de público para conscientizar o público sobre a IA e levar pessoas e autoridades a agir." } },
+  { g: "public", n: "Center for Humane Technology (CHT)", b: { en: "United States", pt: "Estados Unidos" }, u: "https://www.humanetech.com/",
+    d: { en: "Co-founded by former Google design ethicist Tristan Harris. It moved from the harms of social media to explaining what drives the AI race.",
+         pt: "Cofundado por Tristan Harris, ex-especialista em ética de design do Google. Passou dos danos das redes sociais a explicar o que move a corrida da IA." } },
+  { g: "public", n: "PauseAI", b: { en: "International", pt: "Internacional" }, u: "https://pauseai.info/",
+    d: { en: "A volunteer movement founded in the Netherlands in 2023 that calls for a pause in frontier AI until it can be proven safe.",
+         pt: "Um movimento de voluntários fundado na Holanda em 2023 que pede uma pausa na IA de fronteira até que se prove que ela é segura." }, see: ["The letter asking for a pause"] },
+  { g: "public", n: "ControlAI", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://controlai.org/",
+    d: { en: "Briefs lawmakers in the US, UK, Canada and Germany on the risk of human extinction and campaigns for a ban on what it calls “runaway machine intelligence”.",
+         pt: "Alerta parlamentares dos EUA, Reino Unido, Canadá e Alemanha sobre o risco de extinção humana e faz campanha para proibir o que chama de “inteligência de máquina descontrolada”." }, see: ["Calls to ban superintelligence"] },
+  { g: "public", n: "Encode AI", b: { en: "United States", pt: "Estados Unidos" }, u: "https://encodeai.org/",
+    d: { en: "Advocates for AI laws and builds coalitions around issues such as child protection and independent audits of AI companies.",
+         pt: "Defende leis de IA e forma coalizões em torno de temas como proteção de crianças e auditorias independentes das empresas de IA." }, see: ["When AI companions hurt teenagers"] },
+  { g: "act", n: "BlueDot Impact", b: { en: "United Kingdom and United States", pt: "Reino Unido e Estados Unidos" }, u: "https://bluedot.org/",
+    d: { en: "Trains people to work in AI safety and governance, whatever their background, and helps them find their way into the field.",
+         pt: "Forma pessoas para trabalhar com segurança e governança de IA e as ajuda a entrar na área." } },
+  { g: "act", n: "80,000 Hours", b: { en: "United Kingdom", pt: "Reino Unido" }, u: "https://80000hours.org/",
+    d: { en: "Free research and career advice for people who want their work to matter. Its main focus today is helping AI go well.",
+         pt: "Pesquisa e orientação de carreira gratuitas para quem quer que o trabalho faça diferença. Seu foco principal hoje é ajudar a IA a dar certo." } },
+  { g: "act", n: "AISafety.com", b: { en: "International", pt: "Internacional" }, u: "https://www.aisafety.com/",
+    d: { en: "A directory of events, communities, courses and jobs focused on preventing AI from causing human extinction.",
+         pt: "Um diretório de eventos, comunidades, cursos e vagas voltado a evitar que a IA cause a extinção humana." } },
+  { g: "br", n: "Data Privacy Brasil", b: { en: "Brazil", pt: "Brasil" }, u: "https://www.dataprivacybr.org/",
+    d: { en: "Teaching, research and advocacy on data protection, AI regulation and digital rights.",
+         pt: "Ensino, pesquisa e incidência em proteção de dados, regulação de IA e direitos digitais." } },
+  { g: "br", n: "Coalizão Direitos na Rede", b: { en: "Brazil", pt: "Brasil" }, u: "https://direitosnarede.org.br/",
+    d: { en: "A coalition of more than 40 organisations that defends human rights online. AI is one of its main causes.",
+         pt: "Uma coalizão de mais de 40 organizações que defende os direitos humanos na internet. A IA é uma de suas principais causas." } },
+  { g: "br", n: "Coding Rights", b: { en: "Brazil", pt: "Brasil" }, u: "https://codingrights.org/",
+    d: { en: "A feminist organisation that defends human rights in how technology is developed, used and regulated.",
+         pt: "Uma organização feminista que defende os direitos humanos no desenvolvimento, no uso e na regulação de tecnologias." } },
+  { g: "br", n: "InternetLab", b: { en: "Brazil", pt: "Brasil" }, u: "https://internetlab.org.br/pt/",
+    d: { en: "An independent research centre on law and technology. Its projects include how AI chatbots answer questions about elections.",
+         pt: "Um centro independente de pesquisa em direito e tecnologia. Entre seus projetos está o estudo de como chatbots de IA respondem sobre eleições." } },
+  { g: "br", n: "ITS Rio", b: { en: "Brazil", pt: "Brasil" }, u: "https://itsrio.org/pt/",
+    d: { en: "The Institute for Technology and Society studies the impact of technology in Brazil and the Global South, and offers courses on subjects such as AI and copyright.",
+         pt: "O Instituto de Tecnologia e Sociedade estuda o impacto da tecnologia no Brasil e no Sul Global e oferece cursos sobre temas como IA e direitos autorais." } },
+  { g: "br", n: "IP.rec", b: { en: "Brazil", pt: "Brasil" }, u: "https://ip.rec.br/",
+    d: { en: "A law and technology research institute in Recife. It studies algorithms and AI, including the social and environmental cost of AI in Brazil's Northeast.",
+         pt: "Um instituto de pesquisa em direito e tecnologia do Recife. Estuda algoritmos e IA, inclusive os custos sociais e ambientais da IA no Nordeste." } },
+  { g: "br", n: "IRIS", b: { en: "Brazil", pt: "Brasil" }, u: "https://irisbh.com.br/",
+    d: { en: "The Reference Institute on Internet and Society, in Belo Horizonte, researches internet policy, including AI, surveillance and facial recognition.",
+         pt: "O Instituto de Referência em Internet e Sociedade, de Belo Horizonte, pesquisa políticas de internet, inclusive IA, vigilância e reconhecimento facial." } }
+];
+
 /* ---------- state ---------- */
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -3280,6 +3489,7 @@ function renderStatic() {
     const v = UI[lang][el.dataset.i];
     if (v != null) el.innerHTML = v
       .replace("{n}", EVENTS.length)
+      .replace("{o}", ORGS.length)
       .replace("{s}", EVENTS.reduce((a, e) => a + e.s.length, 0));
   });
   setTitle();
@@ -3534,11 +3744,37 @@ function renderLearn() {
   $("#lrList").innerHTML = html;
 }
 
-const VIEWS = { timeline: "#timelineView", about: "#aboutView", glossary: "#glossView", learn: "#learnView" };
+/* ---------- responsible AI ---------- */
+const orgActive = new Set(Object.keys(OGROUPS));
+function renderOrgs() {
+  $("#orgFilters").innerHTML = Object.entries(OGROUPS).map(([k, v]) =>
+    `<button type="button" id="of-${k}" class="chip" style="--cat: var(--accent)" data-og="${k}" aria-pressed="${orgActive.has(k)}"><i></i>${esc(v[lang][0])} <small>${ORGS.filter(o => o.g === k).length}</small></button>`).join("");
+  let html = "";
+  Object.entries(OGROUPS).forEach(([k, grp]) => {
+    if (!orgActive.has(k)) return;
+    html += `<section class="gl-sec"><h2>${esc(grp[lang][0])}</h2><p>${esc(grp[lang][1])}</p><div class="gl-grid">`;
+    ORGS.filter(o => o.g === k).forEach(o => {
+      const links = [...new Set((o.see || []).map(findEvent).filter(i => i >= 0))];
+      html += `<article class="term org">
+        <span class="base">${esc(o.b[lang])}</span>
+        <h3>${esc(o.n)}</h3>
+        <p>${esc(o.d[lang])}</p>
+        <a class="go" href="${esc(o.u)}" target="_blank" rel="noopener" aria-label="${esc(UI[lang].openOrg)} ${esc(o.n)}">${esc(UI[lang].openOrg)}</a>
+        ${links.length ? `<div class="see">${links.map(i => `<button type="button" data-ev="${i}">${EVENTS[i].y} · ${esc(EVENTS[i].t[lang])} →</button>`).join("")}</div>` : ""}
+      </article>`;
+    });
+    html += "</div></section>";
+  });
+  $("#orgList").innerHTML = html;
+  $("#orgEmpty").hidden = orgActive.size > 0;
+}
+
+const VIEWS = { timeline: "#timelineView", about: "#aboutView", glossary: "#glossView", learn: "#learnView", orgs: "#orgsView" };
 const viewFromHash = h => /^#(about|sobre|author|journey|surprises|privacy|privacidade)$/.test(h) ? "about"
   : /^#(glossary|glossario)$/.test(h) ? "glossary"
-  : /^#(learn|aprenda)$/.test(h) ? "learn" : "timeline";
-const VIEW_HASH = { en: { about: "about", glossary: "glossary", learn: "learn" }, pt: { about: "sobre", glossary: "glossario", learn: "aprenda" } };
+  : /^#(learn|aprenda)$/.test(h) ? "learn"
+  : /^#(responsible-ai|ia-responsavel)$/.test(h) ? "orgs" : "timeline";
+const VIEW_HASH = { en: { about: "about", glossary: "glossary", learn: "learn", orgs: "responsible-ai" }, pt: { about: "sobre", glossary: "glossario", learn: "aprenda", orgs: "ia-responsavel" } };
 let view = viewFromHash(location.hash);
 // Keep the address bar in step with the page shown, so any page can be shared by its link.
 function syncHash() {
@@ -3551,7 +3787,7 @@ window.addEventListener("hashchange", () => { const v = viewFromHash(location.ha
 // Each page gets its own browser-tab title, e.g. "AI Glossary · AI History Timeline".
 const siteName = () => lang === "pt" ? "História da IA" : "AI History Timeline";
 function setTitle() {
-  const name = { about: UI[lang].titleAbout, glossary: UI[lang].titleGlossary, learn: UI[lang].titleLearn }[view];
+  const name = { about: UI[lang].titleAbout, glossary: UI[lang].titleGlossary, learn: UI[lang].titleLearn, orgs: UI[lang].titleOrgs }[view];
   document.title = name ? `${name} · ${siteName()}` : siteName();
 }
 function showView(v, scroll = true) {
@@ -3562,6 +3798,7 @@ function showView(v, scroll = true) {
   $("#aboutBtn").setAttribute("aria-pressed", String(v === "about"));
   $("#glossBtn").setAttribute("aria-pressed", String(v === "glossary"));
   $("#learnBtn").setAttribute("aria-pressed", String(v === "learn"));
+  $("#orgsBtn").setAttribute("aria-pressed", String(v === "orgs"));
   // strips measure their width, so draw them once their view is visible
   if (v === "about") renderJourneyStrip();
   if (v === "timeline" && $("#strip").clientWidth !== stripW) { stripW = $("#strip").clientWidth; renderStrip(); }
@@ -3580,7 +3817,7 @@ function goToEvent(i) {
   setTimeout(() => card.classList.remove("flash"), 1600);
 }
 
-function renderAll() { applyTheme(); renderStatic(); renderFilters(); renderStrip(); renderTimeline(); renderAbout(); renderGlossary(); renderLearn(); }
+function renderAll() { applyTheme(); renderStatic(); renderFilters(); renderStrip(); renderTimeline(); renderAbout(); renderGlossary(); renderLearn(); renderOrgs(); }
 
 /* ---------- events ---------- */
 document.querySelector(".lang").addEventListener("click", e => {
@@ -3609,6 +3846,18 @@ $("#lrFilters").addEventListener("click", e => {
   if (!b) return;
   lrActive.has(b.dataset.lv) ? lrActive.delete(b.dataset.lv) : lrActive.add(b.dataset.lv);
   renderLearn();
+});
+$("#orgsBtn").addEventListener("click", () => showView(view === "orgs" ? "timeline" : "orgs"));
+$("#orgFilters").addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  const k = b.dataset.og;
+  orgActive.has(k) ? orgActive.delete(k) : orgActive.add(k);
+  renderOrgs();
+});
+$("#orgList").addEventListener("click", e => {
+  const b = e.target.closest("button[data-ev]");
+  if (b) goToEvent(+b.dataset.ev);
 });
 $("#themeBtn").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; store.set("aitl-theme", theme); applyTheme(); });
 $("#brand").addEventListener("click", e => { e.preventDefault(); showView("timeline"); });

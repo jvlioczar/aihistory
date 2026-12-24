@@ -1,0 +1,26 @@
+# AI History Timeline
+
+> A free, bilingual museum of artificial intelligence, from Ada Lovelace in 1843 to today. Milestones backed by articles from the major press. Curated by Julio Cesar Prava. Part of BiblioVerse (https://biblioverse.org/).
+
+The site has one page per language, with the same content. All the text is in the HTML of each page, so no JavaScript is needed to read it.
+
+## Languages
+
+- [English](https://aihistory.biblioverse.org/): AI History Timeline
+- [Português do Brasil](https://aihistory.biblioverse.org/pt/): História da IA, linha do tempo da inteligência artificial
+
+## What each page contains
+
+- Timeline: 186 records with date, category, description and links to the sources ([en](https://aihistory.biblioverse.org/), [pt](https://aihistory.biblioverse.org/pt/))
+- AI glossary: 83 terms in plain language ([en](https://aihistory.biblioverse.org/#glossary), [pt](https://aihistory.biblioverse.org/pt/#glossario))
+- Free AI courses: 20 courses and course collections ([en](https://aihistory.biblioverse.org/#learn), [pt](https://aihistory.biblioverse.org/pt/#aprenda))
+- Responsible AI: 48 organisations ([en](https://aihistory.biblioverse.org/#responsible-ai), [pt](https://aihistory.biblioverse.org/pt/#ia-responsavel))
+- About and privacy ([en](https://aihistory.biblioverse.org/#about), [pt](https://aihistory.biblioverse.org/pt/#sobre))
+
+## Periods
+
+- 1843 to 1939: Before computers. A century before electronic computers existed, a mathematician imagined that machines could do more than calculate.
+- 1940 to 1968: Birth of a field. A science fiction writer imagines rules for robots, and a handful of mathematicians decide that thinking can be described precisely enough for a machine to do it.
+- 1969 to 2009: Winters and comebacks. Funding dries up, neural networks fall out of fashion, and then machines start beating champions.
+- 2010 to 2021: The deep learning decade. Big data, graphics chips and old ideas about neural networks finally work, and the tech giants go shopping.
+- 2022 to today: The generative age. AI leaves the lab and lands in everyone's pocket, and in parliaments, courtrooms and stock markets.

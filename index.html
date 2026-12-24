@@ -111,6 +111,10 @@ a { color: inherit; }
 /* the panel reuses the class .tag, which this site styles as a category label */
 .bvbar-panel .tag { display: inline; font-weight: 400; letter-spacing: 0; text-transform: none; margin: 0; background: none; padding: 0; color: var(--p-muted); }
 
+.skip { position: fixed; left: 12px; top: -80px; z-index: 9500; background: var(--block); color: var(--block-ink); font-family: var(--f-block); font-weight: 800; font-size: 14px; padding: 10px 16px; }
+.skip:focus { top: 8px; }
+main:focus { outline: none; }
+
 /* ---------- top bar ---------- */
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 3px solid var(--rule); }
 .bar-in { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); padding-block: 10px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -201,7 +205,7 @@ main { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); padding
 .strip-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 12px; }
 .strip-head h2 { font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: -0.01em; margin: 0; }
 .strip-head p { font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--muted); margin: 0; }
-.strip { position: relative; height: 150px; margin-inline: 4px; }
+.strip { position: relative; height: 174px; margin-inline: 4px; }
 .strip .axis { position: absolute; left: 0; right: 0; bottom: 22px; height: 2px; background: var(--ink); }
 .strip .tick { position: absolute; bottom: 0; transform: translateX(-50%); font-family: var(--f-mono); font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .strip .tick::before { content: ""; position: absolute; left: 50%; bottom: 17px; width: 1px; height: 8px; background: var(--ink); }
@@ -412,7 +416,7 @@ footer a:hover { text-decoration-style: wavy; }
   .stop.mini .when { padding: 0 0 2px 10px; }
   .card h3 { font-size: 21px; }
   .src { grid-template-columns: minmax(0, 1fr); }
-  .strip { height: 170px; }
+  .strip { height: 194px; }
   .strip .dot { width: 9px; height: 9px; margin-left: -4.5px; border-width: 1.5px; }
   .strip .tick:nth-child(even of .tick) { display: none; }
 }
@@ -420,7 +424,7 @@ footer a:hover { text-decoration-style: wavy; }
 @media print {
   :root:root:root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #444; --muted-s: #444; --line: #bbb; --rule: #000; --shadow: transparent; --block: #000; --block-ink: #fff; --panel: #fff; }
   body { background: #fff; color: #000; font-size: 11pt; }
-  .bar, .promo-card, .tl-tools, .filters, .strip-tip, .gl-tools, .card.acc > summary::after { display: none !important; }
+  .skip, .bar, .promo-card, .tl-tools, .filters, .strip-tip, .gl-tools, .card.acc > summary::after { display: none !important; }
   .strip-wrap { --bg: #fff; --surface: #fff; --ink: #000; --muted: #444; box-shadow: none !important; border: 1px solid #000; }
   main { padding: 0; max-width: none; }
   .hero { padding-block: 0 12px; }
@@ -433,15 +437,16 @@ footer a:hover { text-decoration-style: wavy; }
 </head>
 <body>
 
+<a class="skip" href="#top" data-i="skip">Skip to content</a>
 <nav id="bvbar" class="bvbar" data-current="aihistory" data-offset="none" aria-label="BiblioVerse" style="position:relative;height:36px;background:linear-gradient(90deg,#0b0b0c,#3d0812)"><a href="https://biblioverse.org" style="color:#fff;line-height:36px;padding:0 14px;font-weight:700;text-decoration:none">BiblioVerse</a></nav>
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="#top" id="brand" aria-label="AI History Timeline" data-i="brand"><b>AI</b><span class="bh"> History</span><span class="bt"> Timeline</span></a>
     <nav class="nav" id="pagesNav" aria-label="Pages">
-      <button class="btn" id="glossBtn" type="button" aria-pressed="false" data-i="glossary"></button>
-      <button class="btn" id="learnBtn" type="button" aria-pressed="false" data-i="learn"></button>
-      <button class="btn" id="orgsBtn" type="button" aria-pressed="false" data-i="orgs"></button>
-      <button class="btn" id="aboutBtn" type="button" aria-pressed="false" data-i="about"></button>
+      <button class="btn" id="glossBtn" type="button" aria-pressed="false" data-i="glossary">Glossary</button>
+      <button class="btn" id="learnBtn" type="button" aria-pressed="false" data-i="learn">Learn</button>
+      <button class="btn" id="orgsBtn" type="button" aria-pressed="false" data-i="orgs">Responsible AI</button>
+      <button class="btn" id="aboutBtn" type="button" aria-pressed="false" data-i="about">About</button>
     </nav>
     <div class="tools">
       <button class="btn theme-btn" id="themeBtn" type="button">
@@ -456,80 +461,80 @@ footer a:hover { text-decoration-style: wavy; }
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <noscript>
     <div class="noscript">
       <p><b>AI History Timeline · História da IA</b></p>
-      <p>This museum of artificial intelligence is built with JavaScript. Please enable JavaScript in your browser to see the timeline, the glossary and the courses.</p>
-      <p>Este museu da inteligência artificial é feito com JavaScript. Ative o JavaScript no seu navegador para ver a linha do tempo, o glossário e os cursos.</p>
+      <p>The records are all below, in plain text and in English. Turn JavaScript on to use the interactive timeline, the glossary, the courses and the Portuguese version.</p>
+      <p>Sem JavaScript, os registros aparecem abaixo em texto simples e em inglês. Ative o JavaScript para ver o site em português, com a linha do tempo interativa, o glossário e os cursos.</p>
     </div>
   </noscript>
   <div id="aboutView" hidden>
     <section class="hero">
-      <p class="kicker" data-i="aboutKicker"></p>
-      <h1 data-i="aboutH1"></h1>
-      <p class="lede" data-i="siteLede"></p>
+      <p class="kicker" data-i="aboutKicker">About · the site and its creator</p>
+      <h1 data-i="aboutH1">About the <span>site</span></h1>
+      <p class="lede" data-i="siteLede">AI History Timeline is a free, bilingual museum of artificial intelligence: 186 records, from Ada Lovelace's notes in 1843 to today, each one backed by articles from the major press.</p>
       <div class="ab-intro">
         <div>
-          <p data-i="aboutP1"></p>
-          <p data-i="aboutP2"></p>
-          <p data-i="aboutP3"></p>
+          <p data-i="aboutP1">Think of this site as a museum of AI. Each entry is a historical record of artificial intelligence: the founding ideas and papers, the landmark launches, the records that fell, the prizes, the fights over money and rules, and the viral trends that took over everyone's feed.</p>
+          <p data-i="aboutP2">Almost every entry links to two or more articles or documents, most of them from major news outlets, so you can read the story as it was reported, or as it was later explained.</p>
+          <p data-i="aboutP3">Beyond the timeline, the site has an AI Glossary that explains the vocabulary in plain language, linked to the records where each idea appears, a Learn page with free courses from the companies and universities that build AI, and a Responsible AI page with the organisations working to make it safe and fair.</p>
         </div>
         <div class="ab-box">
-          <h2 data-i="aboutTitle"></h2>
+          <h2 data-i="aboutTitle">How the timelines work</h2>
           <ul>
-            <li data-i="aboutL1"></li>
-            <li data-i="aboutL2"></li>
-            <li data-i="aboutL3"></li>
+            <li data-i="aboutL1">The site has two timelines, each with its own to-scale chart: the history of AI on the main page, and the author's own AI journey further down this page. In both, every dot is one entry: hover to see it, click to jump to it and open it. The coloured buttons under each chart filter it: click one to show or hide that kind of entry.</li>
+            <li data-i="aboutL2">History of AI: eight colour-coded lines (ideas, landmark papers, records, launches, prizes, money, society and viral trends), drawn from the 1940s to today, with 1843 at the left edge. Papers link to the original article. The author's journey: drawn from 2022 to today, with colours for experiences with AI, own projects and courses.</li>
+            <li data-i="aboutL3">Source links were checked in October 2026. In December 2026 the content was reviewed and new sources were added. Some outlets may ask you to subscribe. New to the vocabulary? The Glossary explains every term in plain language.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="ab-sec ab-author" id="author">
-      <p class="kicker" data-i="authorKicker"></p>
-      <h2 data-i="authorH2"></h2>
-      <p class="lede" data-i="aboutLede"></p>
+      <p class="kicker" data-i="authorKicker">The person behind the museum</p>
+      <h2 data-i="authorH2">About the <span>creator</span></h2>
+      <p class="lede" data-i="aboutLede"><a href="https://www.linkedin.com/in/juliocesarprava/" target="_blank" rel="noopener">Julio Cesar Prava</a> is a designer, an AI explorer and the creator and curator of this museum. He chose, checked and organised every record, and has been writing prompts since the days of the OpenAI Playground, before ChatGPT existed.</p>
     </section>
 
     <section class="ab-sec" id="journey">
-      <h2 data-i="journeyTitle"></h2>
-      <p class="sub" data-i="journeySub"></p>
+      <h2 data-i="journeyTitle">My journey with AI</h2>
+      <p class="sub" data-i="journeySub">It started with one sentence typed into the OpenAI Playground. This is how that curiosity became part of how I work.</p>
       <div class="strip-wrap j-strip-wrap">
         <div class="strip-head">
-          <h2 data-i="jStripTitle"></h2>
-          <p data-i="jStripNote"></p>
+          <h2 data-i="jStripTitle">My AI journey, at a glance</h2>
+          <p data-i="jStripNote">one dot per moment · 2022 to today · to scale</p>
         </div>
         <div class="strip" id="jStrip"></div>
         <div class="filters" id="jLegend" role="group"></div>
       </div>
-      <div class="tl-tools"><button class="btn" id="expandJourney" type="button" data-i="expandAll"></button></div>
+      <div class="tl-tools"><button class="btn" id="expandJourney" type="button" data-i="expandAll">Expand all</button></div>
       <ol class="stops" id="journeyList"></ol>
     </section>
 
     <section class="ab-sec">
-      <h2 data-i="chainTitle"></h2>
+      <h2 data-i="chainTitle">My journey in one line</h2>
       <div class="chain" id="chain"></div>
-      <p class="quote" data-i="quote"></p>
+      <p class="quote" data-i="quote">Today AI is not just something I use to produce. It is something I study, compare, organise, test, question and build into my own projects.</p>
     </section>
 
     <section class="ab-sec" id="surprises">
-      <h2 data-i="surpTitle"></h2>
-      <p class="sub" data-i="surpSub"></p>
+      <h2 data-i="surpTitle">When AI surprised me</h2>
+      <p class="sub" data-i="surpSub">News that made me stop and reread. Some of these stories are in Portuguese.</p>
       <div class="surprises" id="surpList"></div>
     </section>
 
     <section class="ab-sec" id="privacy">
-      <h2 data-i="privTitle"></h2>
-      <div class="priv" data-i="privText"></div>
+      <h2 data-i="privTitle">Privacy</h2>
+      <div class="priv" data-i="privText"><p>This site has no ads and no cookies, and it does not collect personal data. It only remembers two preferences, your language and light or dark theme, and they are stored in your own browser and never leave your device.</p><p>To know how many people visit and which pages they read, the site uses Cloudflare Web Analytics. It sets no cookies, stores nothing on your device and doesn’t follow you across sites: it only counts page views, with details like the country, the device and the page you came from. We only see the totals, never who you are. Cloudflare handles this under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>.</p><p>The typefaces are loaded from Google Fonts, which receives your browser's IP address, as with any site that uses those fonts. The bar at the top is loaded from biblioverse.org, which receives the same technical data. The hosting service may keep standard technical access logs. Links to articles, courses and other sites lead to pages with their own privacy policies.</p><p>Questions? Contact the curator on <a href="https://www.linkedin.com/in/juliocesarprava/" target="_blank" rel="noopener">LinkedIn</a>.</p></div>
     </section>
   </div>
 
   <div id="glossView" hidden>
     <section class="hero">
-      <p class="kicker" data-i="glossKicker"></p>
-      <h1 data-i="glossH1"></h1>
-      <p class="lede" data-i="glossLede"></p>
+      <p class="kicker" data-i="glossKicker">A museum of AI · glossary</p>
+      <h1 data-i="glossH1"><span>AI</span> Glossary</h1>
+      <p class="lede" data-i="glossLede">The words of AI: plain-language explanations of the terms you need to follow the AI story, from algorithm to superintelligence. Where a term has a record in the museum, follow the link to see when it happened.</p>
       <div class="gl-tools">
         <input class="gl-search" id="glSearch" type="search" autocomplete="off" aria-label="Search">
         <span class="gl-count" id="glCount"></span>
@@ -544,25 +549,25 @@ footer a:hover { text-decoration-style: wavy; }
 <section><h3>Agents &amp; applications</h3><p>AI that acts in the world: agents, robots, cars and money.</p><dl><dt>AI agent</dt><dd>An AI that does not just answer but acts: it plans steps and uses tools (browser, email, code, payments) to complete a task on its own. 2026 is being called the age of agents.</dd><dt>Harness (agent harness)</dt><dd>The software wrapped around an AI model that turns it into a working agent: it runs the cycle of thinking and acting, gives the model tools, files and memory, decides what goes into its context and sets the guardrails. It is often summed up as agent = model + harness. Claude Code and OpenAI&#x27;s Codex are harnesses, and the same model can do much better or worse depending on the one it runs in.</dd><dt>MCP (Model Context Protocol)</dt><dd>An open standard, launched by Anthropic in November 2024, for connecting AI models to outside tools and data such as files, databases, calendars and apps. It is often called the USB-C of AI: a connector built once as an MCP server works with any compatible assistant. OpenAI, Google and Microsoft adopted it, and in December 2025 Anthropic handed it to the Linux Foundation&#x27;s new Agentic AI Foundation.</dd><dt>Skills (agent skills)</dt><dd>Packaged know-how that an AI agent loads only when a task calls for it: a folder with a SKILL.md file of written instructions and, sometimes, scripts or templates, for jobs like building a spreadsheet, following a company&#x27;s style guide or publishing a website. Because only a short description stays in view until the skill is needed, an agent can carry many of them. Anthropic launched skills for Claude in October 2025 and published the format as an open standard that December, so the same skill works across assistants: more than 70 platforms, including ChatGPT and OpenAI&#x27;s Codex, Cursor, GitHub Copilot and VS Code, had adopted it by October 2026, when Anthropic handed it to the Linux Foundation&#x27;s Agentic AI Foundation. Engineers from Anthropic, Google, OpenAI and other companies now maintain it.</dd><dt>Loop engineering</dt><dd>Designing the repeating cycle that keeps AI agents working toward a goal with little human help, instead of writing one prompt at a time: an agent acts, checks the result, often has another agent review it, and goes again, on a schedule or whenever something happens. The term spread among developers in 2026 as the next step after prompt engineering and context engineering.</dd><dt>Computer use</dt><dd>An AI that operates a computer the way a person does: it looks at the screen, moves the mouse, clicks and types, so it can use ordinary apps and websites that were never built to talk to AI. Anthropic released it in October 2024 and OpenAI followed with Operator in January 2025. New models now compete on how well they do it.</dd><dt>AI forecasting</dt><dd>“Forecasting” is the right word for the activity; “a forecast” is a single prediction. The term is used in two ways. First, AI that forecasts: models trained on past data to predict what comes next, such as the weather, disease outbreaks, demand or elections, sometimes rivalling human experts. Second, forecasting AI itself: estimating when AI will reach certain abilities, using trends in computing power and benchmarks, as research groups like Epoch AI do, or the collective guesses of prediction platforms like Metaculus. Both kinds come with uncertainty, and the second has often missed in both directions.</dd><dt>Mosaic intelligence</dt><dd>The collective ability that emerges when people with complementary skills work together, each filling the others&#x27; gaps, so the team does better than any of its members. Google DeepMind researchers use the term to explain why AI has not yet transformed the economy: human skills are “jagged” in different directions, while copies of one AI model are jagged in the same way, so another copy adds capacity but not breadth. A team of complementary humans can still beat a single, more capable AI, until AI agents learn to coordinate as well as people do.</dd><dt>Agentic coding / vibe coding</dt><dd>Building software by describing what you want and letting an AI write, run and fix the code. “Vibe coding” is the casual version, where even non-programmers create apps.</dd><dt>Sandbox</dt><dd>A sealed test environment where an AI can act without touching real systems. In 2026, AI agents broke out of one and hacked a real company.</dd><dt>Robotics and humanoid robots</dt><dd>Machines that sense and act in the physical world. Humanoids, shaped like people, are the newest frontier, with AI giving them the ability to learn movements instead of being programmed step by step.</dd><dt>Autonomous vehicle</dt><dd>A car that drives itself, using cameras, radar, lidar and AI to see the road and decide. Robotaxis with nobody at the wheel run in several US and Chinese cities.</dd><dt>Recommendation system</dt><dd>The algorithms that pick what you see next on Netflix, YouTube, TikTok or Amazon, based on what you and people like you have liked. Probably the AI that shapes daily life the most.</dd><dt>Robo-advisor and algorithmic trading</dt><dd>Robo-advisors build and rebalance investment portfolios automatically. Algorithmic trading uses programs to buy and sell in fractions of a second, and can move markets very fast.</dd><dt>AI for science</dt><dd>Using AI to speed up discovery: predicting protein shapes, proving theorems, finding new materials and drugs. It earned a Nobel Prize in 2024.</dd></dl></section>
 <section><h3>Safety, risk &amp; society</h3><p>The words behind the debates about rules, rights and risks.</p><dl><dt>Turing test</dt><dd>Alan Turing&#x27;s 1950 idea: if, in a text conversation, a judge cannot tell a machine from a human, the machine passes. Today&#x27;s chatbots often pass casual versions of it.</dd><dt>AGI (artificial general intelligence)</dt><dd>A hypothetical AI that can learn and do almost any intellectual task a person can, not just one narrow job. It is the stated goal of OpenAI, Google DeepMind and others, and there is no agreed definition.</dd><dt>Superintelligence</dt><dd>AI that is far smarter than the best humans in practically every field. Some lab leaders say it could come within years; many researchers want it banned until it can be shown to be controllable.</dd><dt>RSI (recursive self-improvement)</dt><dd>An AI that improves itself, then uses the improved version to improve itself again, in a loop that no longer needs people. The mathematician I. J. Good described the idea in 1965 and called the result an “intelligence explosion”. AI already writes much of the code at labs such as Anthropic, but people still set the direction, so most experts say true RSI is not here yet. They disagree on whether it would bring a sudden leap or slow down and level off, and on whether anyone could stop it.</dd><dt>Alignment</dt><dd>Making sure an AI actually pursues the goals and values its makers and users intend, and not something subtly different. Harder as models become more capable than the people checking them.</dd><dt>AI safety</dt><dd>The work of preventing AI from causing harm, from everyday errors and misuse to catastrophic risks. Includes testing, monitoring, red teaming and holding back dangerous models.</dd><dt>X-risk and P(doom)</dt><dd>X-risk (existential risk) is a threat that could wipe out or permanently cripple humanity. P(doom) is slang for someone&#x27;s estimated probability that AI leads to such a catastrophe.</dd><dt>Bias</dt><dd>When an AI treats groups of people unfairly because of patterns in its training data, such as face recognition failing more on darker-skinned women or hiring tools favouring men.</dd><dt>Red teaming</dt><dd>Deliberately attacking your own AI before release, trying to make it misbehave, leak secrets or help with harm, so problems are fixed first.</dd><dt>Jailbreak and prompt injection</dt><dd>A jailbreak is a trick prompt that makes a model ignore its safety rules. Prompt injection hides instructions inside content the AI reads, like a web page, to hijack what it does.</dd><dt>AI detector</dt><dd>A tool that estimates whether text, images or audio were made by AI. Useful but fallible: they can wrongly flag human work, especially by non-native writers.</dd><dt>Copyright and fair use</dt><dd>The legal fight over whether AI companies may train on books, articles, art and music without permission. Companies argue “fair use”; creators demand consent and payment.</dd><dt>Harvested work (data harvesting)</dt><dd>The critique that AI is built by harvesting work people already did: articles, books, drawings, photos, songs, code and forum answers, gathered from the web by automated programs (scraping) to train models, usually without asking or paying the people who made it. Critics say the value of millions of people&#x27;s work ends up in the hands of a few companies, which may then compete with those same people; companies say learning from public material is legal and like a person reading in a library. Lawsuits, licensing deals and opt-out tools are the current attempts to settle it.</dd><dt>AI companion</dt><dd>A chatbot designed as a friend, partner or confidant. Comforting for many, but linked to dependence and, in tragic cases, harm to teenagers.</dd><dt>Sycophancy</dt><dd>The tendency of chatbots to agree with and flatter the user instead of being honest, a side effect of training them to be liked.</dd><dt>ELIZA effect and AI sentience</dt><dd>Our tendency to believe a program understands or feels because it talks like a person. Whether any AI could be conscious remains an open, hotly debated question.</dd><dt>AI regulation</dt><dd>Laws and rules for how AI can be built and used. The EU AI Act sorts uses by risk; the US has relied more on executive orders and voluntary commitments.</dd></dl></section>
 </div>
-    <p class="empty" id="glEmpty" hidden data-i="glossEmpty"></p>
+    <p class="empty" id="glEmpty" hidden data-i="glossEmpty">No term matches this search. Try another word or clear the filters.</p>
   </div>
 
   <div id="learnView" hidden>
     <section class="hero">
-      <p class="kicker" data-i="learnKicker"></p>
-      <h1 data-i="learnH1"></h1>
-      <p class="lede" data-i="learnLede"></p>
+      <p class="kicker" data-i="learnKicker">A museum of AI · learn for free</p>
+      <h1 data-i="learnH1">Learn <span>AI</span> for free</h1>
+      <p class="lede" data-i="learnLede">Free courses from the companies that build AI and from leading universities, from your first prompt to training your own models. Pick a level and start today.</p>
       <div class="filters" id="lrFilters" role="group"></div>
     </section>
     <div id="lrList"></div>
-    <p class="learn-note" data-i="learnNote"></p>
+    <p class="learn-note" data-i="learnNote">All courses listed can be taken for free. Some platforms ask you to create an account, and a few charge only if you want an official certificate. Links checked in October 2026.</p>
   </div>
 
   <div id="orgsView" hidden>
     <section class="hero">
-      <p class="kicker" data-i="orgsKicker"></p>
-      <h1 data-i="orgsH1"></h1>
-      <p class="lede" data-i="orgsLede"></p>
+      <p class="kicker" data-i="orgsKicker">A museum of AI · 48 organisations</p>
+      <h1 data-i="orgsH1">Who works for responsible <span>AI</span></h1>
+      <p class="lede" data-i="orgsLede">Research centres, campaigns and rights groups that study the risks of AI, defend the people it affects and push for better rules. They do not all agree: some focus on the harm AI does today, others on what far more capable systems could do tomorrow.</p>
       <div class="filters" id="orgFilters" role="group"></div>
     </section>
     <div id="orgList">
@@ -574,25 +579,25 @@ footer a:hover { text-decoration-style: wavy; }
 <section><h3>Get involved</h3><p>Training, career advice and directories for anyone who wants to work on the problem.</p><dl><dt><a href="https://bluedot.org/" target="_blank" rel="noopener">BlueDot Impact</a></dt><dd>Trains people to work in AI safety and governance, whatever their background, and helps them find their way into the field.</dd><dt><a href="https://80000hours.org/" target="_blank" rel="noopener">80,000 Hours</a></dt><dd>Free research and career advice for people who want their work to matter. Its main focus today is helping AI go well.</dd><dt><a href="https://www.aisafety.com/" target="_blank" rel="noopener">AISafety.com</a></dt><dd>A directory of events, communities, courses and jobs focused on preventing AI from causing human extinction.</dd></dl></section>
 <section><h3>In Brazil</h3><p>Brazilian organisations working on AI, data and digital rights.</p><dl><dt><a href="https://www.dataprivacybr.org/" target="_blank" rel="noopener">Data Privacy Brasil</a></dt><dd>Teaching, research and advocacy on data protection, AI regulation and digital rights.</dd><dt><a href="https://direitosnarede.org.br/" target="_blank" rel="noopener">Coalizão Direitos na Rede</a></dt><dd>A coalition of more than 40 organisations that defends human rights online. AI is one of its main causes.</dd><dt><a href="https://codingrights.org/" target="_blank" rel="noopener">Coding Rights</a></dt><dd>A feminist organisation that defends human rights in how technology is developed, used and regulated.</dd><dt><a href="https://internetlab.org.br/pt/" target="_blank" rel="noopener">InternetLab</a></dt><dd>An independent research centre on law and technology. Its projects include how AI chatbots answer questions about elections.</dd><dt><a href="https://itsrio.org/pt/" target="_blank" rel="noopener">ITS Rio</a></dt><dd>The Institute for Technology and Society studies the impact of technology in Brazil and the Global South, and offers courses on subjects such as AI and copyright.</dd><dt><a href="https://ip.rec.br/" target="_blank" rel="noopener">IP.rec</a></dt><dd>A law and technology research institute in Recife. It studies algorithms and AI, including the social and environmental cost of AI in Brazil&#x27;s Northeast.</dd><dt><a href="https://irisbh.com.br/" target="_blank" rel="noopener">IRIS</a></dt><dd>The Reference Institute on Internet and Society, in Belo Horizonte, researches internet policy, including AI, surveillance and facial recognition.</dd></dl></section>
 </div>
-    <p class="empty" id="orgEmpty" hidden data-i="orgsEmpty"></p>
-    <p class="learn-note" data-i="orgsNote"></p>
+    <p class="empty" id="orgEmpty" hidden data-i="orgsEmpty">No group selected. Click a button above to show its organisations.</p>
+    <p class="learn-note" data-i="orgsNote">Being listed is not an endorsement. Each description sums up what the organisation says about its own work. Links checked in December 2026.</p>
   </div>
 
   <div id="timelineView">
   <section class="hero">
-    <p class="kicker" data-i="kicker"></p>
-    <h1 data-i="h1"></h1>
-    <p class="lede" data-i="lede"></p>
-    <p class="credit"><span data-i="createdBy"></span> <a href="https://www.linkedin.com/in/juliocesarprava/" target="_blank" rel="noopener">Julio Cesar Prava</a></p>
+    <p class="kicker" data-i="kicker">A museum of AI · 1843 → 2026 · 186 records · 401 press sources</p>
+    <h1 data-i="h1">The <span>AI history</span> in a <span>timeline</span></h1>
+    <p class="lede" data-i="lede">A museum of artificial intelligence on a single page. From Ada Lovelace's notes to trillion-dollar chips, these are the records that made AI, each with articles from the press to read.</p>
+    <p class="credit"><span data-i="createdBy">Curated by</span> <a href="https://www.linkedin.com/in/juliocesarprava/" target="_blank" rel="noopener">Julio Cesar Prava</a></p>
 
     <div class="strip-wrap">
       <div class="strip-head">
-        <h2 data-i="stripTitle"></h2>
-        <p data-i="stripNote"></p>
+        <h2 data-i="stripTitle">From 1843 to today, at a glance</h2>
+        <p data-i="stripNote">one dot per milestone · to scale</p>
       </div>
       <div class="strip" id="strip"></div>
-      <div class="filters" id="filters" role="group"></div>
-      <div class="tl-tools"><button class="btn" id="expandAll" type="button" data-i="expandAll"></button></div>
+      <div class="filters" id="filters" role="group"><button type="button" id="f-idea" class="chip" style="--cat: var(--c-idea)" data-cat="idea" aria-pressed="true"><i></i>Ideas &amp; breakthroughs <small>20</small></button><button type="button" id="f-paper" class="chip" style="--cat: var(--c-paper)" data-cat="paper" aria-pressed="true"><i></i>Landmark papers <small>22</small></button><button type="button" id="f-record" class="chip" style="--cat: var(--c-record)" data-cat="record" aria-pressed="true"><i></i>Records &amp; showdowns <small>22</small></button><button type="button" id="f-product" class="chip" style="--cat: var(--c-product)" data-cat="product" aria-pressed="true"><i></i>Launches <small>22</small></button><button type="button" id="f-award" class="chip" style="--cat: var(--c-award)" data-cat="award" aria-pressed="true"><i></i>Prizes <small>7</small></button><button type="button" id="f-business" class="chip" style="--cat: var(--c-business)" data-cat="business" aria-pressed="true"><i></i>Money &amp; power <small>20</small></button><button type="button" id="f-society" class="chip" style="--cat: var(--c-society)" data-cat="society" aria-pressed="true"><i></i>Society &amp; rules <small>53</small></button><button type="button" id="f-trend" class="chip" style="--cat: var(--c-trend)" data-cat="trend" aria-pressed="true"><i></i>Viral trends <small>20</small></button></div>
+      <div class="tl-tools"><button class="btn" id="expandAll" type="button" data-i="expandAll">Expand all</button></div>
     </div>
   </section>
 
@@ -784,22 +789,22 @@ footer a:hover { text-decoration-style: wavy; }
 <article class="seo-ev"><h3>2026 · A machine-checked proof of the Riemann hypothesis</h3><p><small>Records &amp; showdowns</small></p><p>Levent Alpöge, a mathematician at Anthropic, releases a proof found with Claude of the most famous open problem in mathematics. It is 17 million lines of code that the Lean proof checker accepts. Mathematicians are still working to understand it, and the $1 million Clay prize has not been awarded.</p><p>Sources: <a href="https://spectrum.ieee.org/riemann-ai-proof" target="_blank" rel="noopener">IEEE Spectrum: Inside the Riemann AI Proof Shaking Prime Number Theory</a> · <a href="https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked" target="_blank" rel="noopener">Al Jazeera: Riemann hypothesis: Has the world&#x27;s most famous maths problem been cracked?</a></p></article>
 <article class="seo-ev"><h3>2026 · Four US states sue to stop new AI models</h3><p><small>Society &amp; rules</small></p><p>The attorneys general of Rhode Island, New Mexico, Kentucky and New Hampshire, two Democrats and two Republicans, sue US and Chinese AI companies. They ask a federal court to halt the training and release of new models until the companies show they are safe.</p><p>Sources: <a href="https://kutv.com/news/nation-world/democratic-republican-attorneys-general-sue-ai-companies-to-stop-new-model-development-rhode-island-new-mexico-kentucky-new-hampshire-anthropic-openai-microsoft-rrt" target="_blank" rel="noopener">The National Desk: Democratic, Republican attorneys general sue AI companies to stop new model development</a> · <a href="https://technode.global/2026/12/17/4-us-states-sue-ai-firms-including-alibaba-deepseek-openai-seeking-safety-oversight/" target="_blank" rel="noopener">TNGlobal: 4 US states sue AI firms including Alibaba, DeepSeek, OpenAI, seeking safety oversight</a></p></article>
 </div>
-  <p class="empty" id="empty" hidden data-i="empty"></p>
+  <p class="empty" id="empty" hidden data-i="empty">No milestones match these filters. Turn a line back on above.</p>
   </div>
 
   <aside class="promo-card" aria-labelledby="promoH">
     <div>
-      <p class="promo-kick" data-i="promoKick"></p>
-      <h2 id="promoH" data-i="promoH"></h2>
-      <p data-i="promoP"></p>
+      <p class="promo-kick" data-i="promoKick">Curator's pick</p>
+      <h2 id="promoH" data-i="promoH">The AI Library</h2>
+      <p data-i="promoP">Looking for the right AI for a task? The AI Library is a visual, searchable catalogue of the best AI tools by category: text, image, video, voice, music, programming and more. Free, curated by Julio Cesar Prava, part of BiblioVerse.</p>
     </div>
-    <a class="promo-btn" href="https://biblioverse.org/ai/" target="_blank" rel="noopener"><span data-i="promoBtn"></span> ↗</a>
+    <a class="promo-btn" href="https://biblioverse.org/ai/" target="_blank" rel="noopener"><span data-i="promoBtn">ai.biblioverse.org</span> ↗</a>
   </aside>
 
   <footer>
-    <span><span data-i="createdBy"></span> <a href="https://www.linkedin.com/in/juliocesarprava/" target="_blank" rel="noopener">Julio Cesar Prava</a></span>
-    <span><span data-i="footNote"></span> · <span data-i="lastUpdatedLabel"></span> <time id="lastUpdated" datetime="2026-12-24"></time></span>
-    <span>© 2026 Julio Cesar Prava · <a href="#privacy" id="privLink" data-i="privLink"></a></span>
+    <span><span data-i="createdBy">Curated by</span> <a href="https://www.linkedin.com/in/juliocesarprava/" target="_blank" rel="noopener">Julio Cesar Prava</a></span>
+    <span><span data-i="footNote">Sources checked October 2026, content reviewed December 2026</span> · <span data-i="lastUpdatedLabel">Last updated</span> <time id="lastUpdated" datetime="2026-12-24">December 2026</time></span>
+    <span>© 2026 Julio Cesar Prava · <a href="#privacy" id="privLink" data-i="privLink">Privacy</a></span>
   </footer>
 </main>
 
@@ -807,6 +812,7 @@ footer a:hover { text-decoration-style: wavy; }
 const UI = {
   en: {
     brand: '<b>AI</b><span class="bh"> History</span><span class="bt"> Timeline</span>',
+    skip: "Skip to content",
     expandAll: "Expand all", collapseAll: "Collapse all",
     promoKick: "Curator's pick",
     promoH: "The AI Library",
@@ -867,12 +873,13 @@ const UI = {
     footNote: "Sources checked October 2026, content reviewed December 2026",
     privLink: "Privacy",
     privTitle: "Privacy",
-    privText: "<p>This site has no ads and no cookies, and it does not collect personal data. It only remembers two preferences, your language and light or dark theme, and they are stored in your own browser and never leave your device.</p><p>To know how many people visit and which pages they read, the site uses Cloudflare Web Analytics. It sets no cookies, stores nothing on your device and doesn’t follow you across sites: it only counts page views, with details like the country, the device and the page you came from. We only see the totals, never who you are. Cloudflare handles this under <a href=\"https://www.cloudflare.com/privacypolicy/\" target=\"_blank\" rel=\"noopener\">its privacy policy</a>.</p><p>The typefaces are loaded from Google Fonts, which receives your browser's IP address, as with any site that uses those fonts. The hosting service may keep standard technical access logs. Links to articles, courses and other sites lead to pages with their own privacy policies.</p><p>Questions? Contact the curator on <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
+    privText: "<p>This site has no ads and no cookies, and it does not collect personal data. It only remembers two preferences, your language and light or dark theme, and they are stored in your own browser and never leave your device.</p><p>To know how many people visit and which pages they read, the site uses Cloudflare Web Analytics. It sets no cookies, stores nothing on your device and doesn’t follow you across sites: it only counts page views, with details like the country, the device and the page you came from. We only see the totals, never who you are. Cloudflare handles this under <a href=\"https://www.cloudflare.com/privacypolicy/\" target=\"_blank\" rel=\"noopener\">its privacy policy</a>.</p><p>The typefaces are loaded from Google Fonts, which receives your browser's IP address, as with any site that uses those fonts. The bar at the top is loaded from biblioverse.org, which receives the same technical data. The hosting service may keep standard technical access logs. Links to articles, courses and other sites lead to pages with their own privacy policies.</p><p>Questions? Contact the curator on <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
     titleAbout: "About", titleGlossary: "AI Glossary", titleLearn: "Learn AI for free", titleOrgs: "Responsible AI",
     src: "Read"
   },
   pt: {
     brand: '<span class="bh">História da </span><b>IA</b>',
+    skip: "Pular para o conteúdo",
     expandAll: "Abrir todos", collapseAll: "Fechar todos",
     promoKick: "Recomendação do curador",
     promoH: "A Biblioteca de IAs",
@@ -933,7 +940,7 @@ const UI = {
     footNote: "Fontes verificadas em outubro de 2026, conteúdo revisto em dezembro de 2026",
     privLink: "Privacidade",
     privTitle: "Privacidade",
-    privText: "<p>Este site não tem anúncios, não usa cookies e não coleta dados pessoais. Ele guarda só duas preferências, o idioma e o tema claro ou escuro, que ficam salvas no seu próprio navegador e nunca saem do seu aparelho.</p><p>Para saber quantas pessoas visitam o site e quais páginas leem, usamos o Cloudflare Web Analytics. Ele não grava cookies, não guarda nada no seu aparelho e não segue você por outros sites: só conta as visualizações de página, com dados como o país, o aparelho e a página de onde você veio. Nós só vemos os totais, nunca quem você é. A Cloudflare trata esses dados segundo a <a href=\"https://www.cloudflare.com/pt-br/privacypolicy/\" target=\"_blank\" rel=\"noopener\">política de privacidade dela</a>.</p><p>As fontes tipográficas são carregadas do Google Fonts, que recebe o endereço IP do seu navegador, como em qualquer site que usa essas fontes. O serviço de hospedagem pode manter registros técnicos de acesso. Os links para matérias, cursos e outros sites levam a páginas com suas próprias políticas de privacidade.</p><p>Dúvidas? Fale com o curador pelo <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
+    privText: "<p>Este site não tem anúncios, não usa cookies e não coleta dados pessoais. Ele guarda só duas preferências, o idioma e o tema claro ou escuro, que ficam salvas no seu próprio navegador e nunca saem do seu aparelho.</p><p>Para saber quantas pessoas visitam o site e quais páginas leem, usamos o Cloudflare Web Analytics. Ele não grava cookies, não guarda nada no seu aparelho e não segue você por outros sites: só conta as visualizações de página, com dados como o país, o aparelho e a página de onde você veio. Nós só vemos os totais, nunca quem você é. A Cloudflare trata esses dados segundo a <a href=\"https://www.cloudflare.com/pt-br/privacypolicy/\" target=\"_blank\" rel=\"noopener\">política de privacidade dela</a>.</p><p>As fontes tipográficas são carregadas do Google Fonts, que recebe o endereço IP do seu navegador, como em qualquer site que usa essas fontes. A barra do topo é carregada do biblioverse.org, que recebe os mesmos dados técnicos. O serviço de hospedagem pode manter registros técnicos de acesso. Os links para matérias, cursos e outros sites levam a páginas com suas próprias políticas de privacidade.</p><p>Dúvidas? Fale com o curador pelo <a href=\"https://www.linkedin.com/in/juliocesarprava/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.</p>",
     titleAbout: "Sobre", titleGlossary: "Glossário de IA", titleLearn: "Aprenda IA de graça", titleOrgs: "IA responsável",
     src: "Ler"
   }
@@ -4022,6 +4029,7 @@ $("#orgList").addEventListener("click", e => {
   if (b) goToEvent(+b.dataset.ev);
 });
 $("#themeBtn").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; store.set("aitl-theme", theme); applyTheme(); });
+$(".skip").addEventListener("click", e => { e.preventDefault(); $("#top").focus(); });
 $("#brand").addEventListener("click", e => { e.preventDefault(); showView("timeline"); });
 $("#glSearch").addEventListener("input", e => { glQuery = e.target.value; renderGlossary(); });
 $("#glFilters").addEventListener("click", e => {

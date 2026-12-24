@@ -11,7 +11,7 @@ The site has one page per language, with the same content. All the text is in th
 
 ## What each page contains
 
-- Timeline: 186 records with date, category, description and links to the sources ([en](https://aihistory.biblioverse.org/), [pt](https://aihistory.biblioverse.org/pt/))
+- Timeline: 188 records with date, category, description and links to the sources ([en](https://aihistory.biblioverse.org/), [pt](https://aihistory.biblioverse.org/pt/))
 - AI glossary: 83 terms in plain language ([en](https://aihistory.biblioverse.org/#glossary), [pt](https://aihistory.biblioverse.org/pt/#glossario))
 - Free AI courses: 20 courses and course collections ([en](https://aihistory.biblioverse.org/#learn), [pt](https://aihistory.biblioverse.org/pt/#aprenda))
 - Responsible AI: 48 organisations ([en](https://aihistory.biblioverse.org/#responsible-ai), [pt](https://aihistory.biblioverse.org/pt/#ia-responsavel))
